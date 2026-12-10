@@ -1,0 +1,57 @@
+id: io.github.fishsndwch.SproutSpot
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+command: sprout-spot
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --env=ELECTRON_TRASH=gio
+
+build-options:
+  append-path: /usr/lib/sdk/node24/bin
+
+modules:
+  - name: sprout-spot
+    buildsystem: simple
+    build-options:
+      env:
+        XDG_CACHE_HOME: /run/build/sprout-spot/flatpak-node/cache
+        npm_config_cache: /run/build/sprout-spot/flatpak-node/npm-cache
+        npm_config_nodedir: /usr/lib/sdk/node24
+        npm_config_offline: 'true'
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - node_modules
+          - out
+          - .git
+      - generated-sources.json
+      - type: script
+        dest-filename: sprout-spot.sh
+        commands:
+          - zypak-wrapper /app/main/electron --ozone-platform-hint=auto "$@"
+    build-commands:
+      - npm ci --offline
+      - node node_modules/electron/install.js
+      - |
+        jq '.desktopName = "io.github.fishsndwch.SproutSpot.desktop"' package.json > package.json.new
+        mv package.json.new package.json
+      - cp -a node_modules/electron/dist /app/main
+      - install -Dm644 main.js package.json -t /app/main/resources/app/
+      - install -Dm644 images/icon.png -t /app/main/resources/app/images/
+      - install -Dm755 sprout-spot.sh /app/bin/sprout-spot
+      - install -Dm644 flatpak/io.github.fishsndwch.SproutSpot.desktop -t /app/share/applications/
+      - install -Dm644 flatpak/io.github.fishsndwch.SproutSpot.metainfo.xml -t /app/share/metainfo/
+      - install -Dm644 images/icon.png /app/share/icons/hicolor/512x512/apps/io.github.fishsndwch.SproutSpot.png

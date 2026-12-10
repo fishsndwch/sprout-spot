@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Sprout
+Comment=Unofficial desktop app for sprout.spot
+Exec=sprout-spot
+Icon=io.github.fishsndwch.SproutSpot
+Type=Application
+Categories=Network;

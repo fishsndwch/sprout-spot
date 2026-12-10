@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Sprout
+Comment=Unofficial desktop app for sprout.spot
+Exec=sprout-spot
+Icon=sprout-spot
+Type=Application
+Categories=Network;
+StartupWMClass=sprout-spot

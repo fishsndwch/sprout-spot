@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.fishsndwch.SproutSpot</id>
+  <name>Sprout</name>
+  <summary>Unofficial sprout.spot desktop app</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.fishsndwch">
+    <name>fish</name>
+  </developer>
+  <description>
+    <p>A wrapper client for https://sprout.spot/</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/fishsndwch/sprout-spot/v0.2.1/screenshots/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">io.github.fishsndwch.SproutSpot.desktop</launchable>
+  <url type="homepage">https://github.com/fishsndwch/sprout-spot</url>
+  <url type="bugtracker">https://github.com/fishsndwch/sprout-spot/issues</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="0.2.1" date="2026-12-10" />
+  </releases>
+</component>
